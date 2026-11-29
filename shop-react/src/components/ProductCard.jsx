@@ -1,34 +1,16 @@
-export function ProductCard({ product, showOrderButton = false, onOrder }) {
+import './ProductCard.css'
+
+export function ProductCard({ product }) {
   return (
-    <article className="product-card">
-      <img className="product-card__img" src={product.image} alt={product.name} />
+    <a className="product-card" href={`/product/${product.id}`}>
+      <span className="product-card__image-wrap">
+        <img className="product-card__img" src={product.image} alt="" />
+        <span className="product-card__arrow" aria-hidden="true">↗</span>
+      </span>
       <h3 className="product-card__title">{product.name}</h3>
       <p className="product-card__description">{product.cardDescription}</p>
-      <p className="product-card__price">Цена: {product.cardPrice}</p>
-      {showOrderButton ? (
-        <div className="product-card__actions">
-          <a
-            className="button button--primary product-card__button"
-            href={`/product/${product.id}`}
-          >
-            Подробнее
-          </a>
-          <button
-            className="button button--primary product-card__button"
-            type="button"
-            onClick={() => onOrder(product.name)}
-          >
-            Заказать
-          </button>
-        </div>
-      ) : (
-        <a
-          className="button button--primary product-card__button"
-          href={`/product/${product.id}`}
-        >
-          Подробнее
-        </a>
-      )}
-    </article>
+      <span className="product-card__price">{product.cardPrice}</span>
+      <span className="product-card__hint">Смотреть товар</span>
+    </a>
   )
 }
