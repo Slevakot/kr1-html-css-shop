@@ -31,7 +31,10 @@ export function ProductPage({ product, onAddToCart }) {
             <Breadcrumbs />
             <article className="product-page">
                 <div className="product-page__gallery">
-                    <img className="product-page__image" src={product.image} alt={title} />
+                    <picture className="product-page__picture">
+                        <source media="(max-width: 430px)" srcSet={product.image} />
+                        <img className="product-page__image" src={product.image} alt={title} />
+                    </picture>
                 </div>
                 <div className="product-page__details">
                     <h1 className="product-page__title">{title}</h1>

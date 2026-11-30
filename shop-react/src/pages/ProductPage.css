@@ -22,6 +22,11 @@
   object-fit: contain;
 }
 
+.product-page__picture {
+  display: block;
+  width: 100%;
+}
+
 .product-page__title {
   margin-top: 0;
 }
