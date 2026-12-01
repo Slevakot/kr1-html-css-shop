@@ -4,6 +4,8 @@
     --color-muted: #a0a5b2;
     --color-primary: #8e87dc;
     --color-primary-dark: #766ec8;
+    --color-action: #6e65bd;
+    --color-action-hover: #5d54a7;
     --color-border: #303440;
     --color-surface: #191c24;
     --color-surface-accent: #20232d;
@@ -32,6 +34,8 @@
     --color-muted: #6c7180;
     --color-primary: #6558bf;
     --color-primary-dark: #5145a7;
+    --color-action: #6558bf;
+    --color-action-hover: #5145a7;
     --color-border: #e0e2e9;
     --color-surface: #ffffff;
     --color-surface-accent: #ecebfa;
@@ -133,11 +137,11 @@ main {
 
 .button--primary {
     color: var(--color-white);
-    background-color: var(--color-primary);
+    background-color: var(--color-action);
 }
 
 .button--primary:hover {
-    background-color: var(--color-primary-dark);
+    background-color: var(--color-action-hover);
 }
 
 .button--secondary {
@@ -148,7 +152,7 @@ main {
 
 .button--secondary:hover {
     color: var(--color-white);
-    background-color: var(--color-primary);
+    background-color: var(--color-action);
 }
 
 .button:focus-visible {
