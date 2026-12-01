@@ -43,7 +43,7 @@
   height: 36px;
   place-items: center;
   border-radius: 11px;
-  background: var(--color-primary);
+  background: var(--color-action);
   color: var(--color-white);
   font-size: 19px;
   font-weight: 800;
@@ -93,7 +93,7 @@
   padding: 0 5px;
   place-items: center;
   border-radius: 12px;
-  background: var(--color-primary);
+  background: var(--color-action);
   color: var(--color-white);
   font-size: 0.7rem;
   line-height: 1;
@@ -192,11 +192,18 @@
 
 .breadcrumbs__link {
   color: var(--color-primary);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .breadcrumbs__link:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.breadcrumbs__link:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 .breadcrumbs__link + .breadcrumbs__link::before,
@@ -216,14 +223,14 @@
   justify-content: center;
   border: none;
   border-radius: var(--radius-md);
-  background-color: var(--color-primary);
+  background-color: var(--color-action);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
   color: var(--color-white);
   cursor: pointer;
 }
 
 .scroll-top-button:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-action-hover);
 }
 
 .scroll-top-button:focus-visible {

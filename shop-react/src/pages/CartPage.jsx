@@ -36,12 +36,12 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
               {cartProducts.map(({ product, quantity }) => (
                 <article className="cart-item" key={product.id}>
                   <a className="cart-item__image" href={`/product/${product.id}`}>
-                    <img src={product.image} alt="" />
+                    <img src={product.image} alt={`Открыть товар «${product.name}»`} />
                   </a>
                   <div className="cart-item__info">
                     <a className="cart-item__title" href={`/product/${product.id}`}>{product.name}</a>
                     <span className="cart-item__price">{currency.format(product.price)}</span>
-                    <button className="cart-item__remove" type="button" onClick={() => onQuantityChange(product.id, 0)}>
+                    <button className="cart-item__remove" type="button" aria-label={`Удалить «${product.name}» из корзины`} onClick={() => onQuantityChange(product.id, 0)}>
                       Удалить
                     </button>
                   </div>
@@ -51,7 +51,7 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
                       type="number"
                       min="1"
                       value={quantity}
-                      aria-label={`Количество ${product.name}`}
+                      aria-label={`Количество товара «${product.name}»`}
                       onChange={(event) => onQuantityChange(product.id, Number(event.target.value) || 1)}
                     />
                     <button type="button" aria-label={`Увеличить количество ${product.name}`} onClick={() => onQuantityChange(product.id, quantity + 1)}>+</button>

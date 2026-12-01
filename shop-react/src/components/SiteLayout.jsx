@@ -28,7 +28,7 @@ export function Header({ activePage, theme, onThemeToggle, cartCount, onContactO
                 >
                   {item.label}
                   {item.id === 'cart' && cartCount > 0 && (
-                    <span className="site-nav__count" aria-label={`${cartCount} товара в корзине`}>
+                    <span className="site-nav__count">
                       {cartCount}
                     </span>
                   )}
@@ -136,11 +136,10 @@ export function ScrollTopButton() {
     <button
       className="scroll-top-button"
       type="button"
-      aria-label="Вернуться наверх"
       hidden={!visible}
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
-      ↑ Наверх
+      <span aria-hidden="true">↑</span> Наверх
     </button>
   )
 }

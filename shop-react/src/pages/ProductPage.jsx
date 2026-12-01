@@ -8,8 +8,9 @@ function Review({ review }) {
     return (
         <article className="review">
             <h3 className="review__title">{review.author}</h3>
-            <p className="review__rating" aria-label={`Оценка: ${review.rating} из 5`}>
-                {rating}
+            <p className="review__rating">
+                <span className="visually-hidden">Оценка: {review.rating} из 5</span>
+                <span aria-hidden="true">{rating}</span>
             </p>
             <p className="review__text">{review.text}</p>
         </article>
@@ -45,7 +46,7 @@ export function ProductPage({ product, onAddToCart }) {
                         Цена: {product.detailPrice ?? product.cardPrice}
                     </p>
                     <div className="product-buy">
-                        <div className="product-buy__quantity" aria-label="Количество товара">
+                        <div className="product-buy__quantity" role="group" aria-label="Количество товара">
                             <button type="button" aria-label="Уменьшить количество" disabled={quantity <= 1} onClick={() => setQuantity((value) => Math.max(1, value - 1))}>−</button>
                             <span>{quantity}</span>
                             <button type="button" aria-label="Увеличить количество" onClick={() => setQuantity((value) => value + 1)}>+</button>

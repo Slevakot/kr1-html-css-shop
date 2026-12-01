@@ -43,8 +43,8 @@ export function AboutPage({ onContactOpen }) {
             <div><strong>7 дней</strong><span>на связи каждую неделю</span></div>
           </div>
         </div>
-        <div className="about-hero__visual" aria-label="Подборка техники TechTown">
-          <div className="about-hero__orb" />
+        <div className="about-hero__visual">
+          <div className="about-hero__orb" aria-hidden="true" />
           <img className="about-hero__product about-hero__product--one" src={products[0].image} alt="Игровой компьютер" />
           <img className="about-hero__product about-hero__product--two" src={products[2].image} alt="Видеокарта" />
           <span className="about-hero__tag">Подбор с заботой</span>
