@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Breadcrumbs } from '../components/SiteLayout'
+import { createProductSummary } from '../utils/productPricing'
 import './ProductPage.css'
 
 function Review({ review }) {
@@ -21,6 +22,7 @@ export function ProductPage({ product, onAddToCart }) {
     const [quantity, setQuantity] = useState(1)
     const [added, setAdded] = useState(false)
     const title = product.detailTitle ?? product.name
+    const summary = createProductSummary(product)
 
     const handleAddToCart = () => {
         onAddToCart(product.id, quantity)
@@ -43,7 +45,16 @@ export function ProductPage({ product, onAddToCart }) {
                         {product.detailDescription ?? product.cardDescription}
                     </p>
                     <p className="product-page__price">
-                        Цена: {product.detailPrice ?? product.cardPrice}
+                        {summary.discountPercent > 0 && (
+                            <del>{summary.formattedPrice}</del>
+                        )}
+                        <strong>{summary.formattedFinalPrice}</strong>
+                        {summary.discountPercent > 0 && (
+                            <span className="product-page__discount">−{summary.discountPercent}%</span>
+                        )}
+                    </p>
+                    <p className={`product-page__status${summary.status === 'Нет в наличии' ? ' product-page__status--out' : ''}`}>
+                        {summary.status}
                     </p>
                     <div className="product-buy">
                         <div className="product-buy__quantity" role="group" aria-label="Количество товара">
@@ -51,7 +62,7 @@ export function ProductPage({ product, onAddToCart }) {
                             <span>{quantity}</span>
                             <button type="button" aria-label="Увеличить количество" onClick={() => setQuantity((value) => value + 1)}>+</button>
                         </div>
-                        <button className="button button--primary product-buy__button" type="button" onClick={handleAddToCart}>
+                        <button className="button button--primary product-buy__button" type="button" onClick={handleAddToCart} disabled={summary.status === 'Нет в наличии'}>
                             {added ? 'Добавлено в корзину ✓' : 'Добавить в корзину'}
                         </button>
                     </div>

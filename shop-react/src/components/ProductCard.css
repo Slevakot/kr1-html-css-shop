@@ -90,10 +90,42 @@
 }
 
 .product-card__price {
+  display: flex;
   margin-top: auto;
   padding-top: var(--space-sm);
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 9px;
+  font-size: 0.9rem;
+}
+
+.product-card__price del {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.product-card__price strong {
+  flex-basis: 100%;
   font-size: 1.1rem;
+}
+
+.product-card__discount {
+  color: var(--color-danger);
+  font-size: 0.78rem;
   font-weight: 700;
+}
+
+.product-card__status {
+  color: var(--color-success);
+  font-size: 0.75rem;
+}
+
+.product-card__status--out {
+  color: var(--color-danger);
+}
+
+.product-card__price strong {
+  color: var(--color-text);
 }
 
 .product-card__hint {

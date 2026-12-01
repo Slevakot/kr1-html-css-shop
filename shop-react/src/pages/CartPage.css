@@ -61,6 +61,24 @@
   font-size: 0.95rem;
 }
 
+.cart-item__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.cart-item__price del {
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
+.cart-item__price small {
+  color: var(--color-danger);
+  font-size: 0.75rem;
+}
+
 .cart-item__remove {
   padding: 0;
   border: 0;

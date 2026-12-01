@@ -26,7 +26,6 @@ function writeStorage(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value))
   } catch {
-    // The app remains usable when browser storage is unavailable.
   }
 }
 
@@ -83,7 +82,7 @@ function App() {
     title = 'О нас — TechTown'
     footerId = undefined
   } else if (path === '/cart') {
-    page = <CartPage cart={cart} onQuantityChange={updateCartQuantity} onCheckout={() => setContactOpen(true)} />
+    page = <CartPage cart={cart} onQuantityChange={updateCartQuantity} /*onCheckout={() => setContactOpen(true)} */ />
     activePage = 'cart'
     title = 'Корзина — TechTown'
     footerId = undefined
