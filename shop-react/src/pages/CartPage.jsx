@@ -1,21 +1,42 @@
 import { useState } from 'react'
 import { Breadcrumbs } from '../components/SiteLayout'
 import { products } from '../data/products'
+import { calculateFinalPrice, formatPrice } from '../utils/productPricing'
 import './CartPage.css'
-
-const currency = new Intl.NumberFormat('ru-RU', {
-  style: 'currency',
-  currency: 'RUB',
-  maximumFractionDigits: 0,
-})
 
 export function CartPage({ cart, onQuantityChange, onCheckout }) {
   const [delivery, setDelivery] = useState('courier')
   const cartProducts = cart
     .map((item) => ({ ...item, product: products.find((product) => product.id === item.productId) }))
     .filter((item) => item.product)
-  const subtotal = cartProducts.reduce((sum, item) => sum + item.product.price * item.quantity, 0)
+  const subtotal = cartProducts.reduce((sum, item) => (
+    sum + calculateFinalPrice(item.product.price, item.product.discountPercent) * item.quantity
+  ), 0)
   const deliveryPrice = cartProducts.length && delivery === 'courier' ? 490 : 0
+
+  const handleOrder = () => {
+    const calculation = cartProducts.map(({ product, quantity }) => {
+      const discount = product.price - calculateFinalPrice(product.price, product.discountPercent)
+      const lineTotal = calculateFinalPrice(product.price, product.discountPercent) * quantity
+
+      return {
+        товар: product.name,
+        количество: quantity,
+        'цена без скидки': formatPrice(product.price),
+        'скидка': `${product.discountPercent ?? 0}% (${formatPrice(discount)})`,
+        'цена за единицу': formatPrice(calculateFinalPrice(product.price, product.discountPercent)),
+        'сумма позиции': formatPrice(lineTotal),
+      }
+    })
+
+    console.group('Расчёт заказа TechTown')
+    console.table(calculation)
+    console.log('Товары:', formatPrice(subtotal))
+    console.log('Доставка:', deliveryPrice ? formatPrice(deliveryPrice) : 'Бесплатно')
+    console.log('Итого:', formatPrice(subtotal + deliveryPrice))
+    console.groupEnd()
+    //onCheckout()
+  }
 
   return (
     <main>
@@ -40,7 +61,11 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
                   </a>
                   <div className="cart-item__info">
                     <a className="cart-item__title" href={`/product/${product.id}`}>{product.name}</a>
-                    <span className="cart-item__price">{currency.format(product.price)}</span>
+                    <span className="cart-item__price">
+                      {product.discountPercent > 0 && <del>{formatPrice(product.price)}</del>}
+                      <strong>{formatPrice(calculateFinalPrice(product.price, product.discountPercent))}</strong>
+                      {product.discountPercent > 0 && <small>−{product.discountPercent}%</small>}
+                    </span>
                     <button className="cart-item__remove" type="button" aria-label={`Удалить «${product.name}» из корзины`} onClick={() => onQuantityChange(product.id, 0)}>
                       Удалить
                     </button>
@@ -56,7 +81,9 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
                     />
                     <button type="button" aria-label={`Увеличить количество ${product.name}`} onClick={() => onQuantityChange(product.id, quantity + 1)}>+</button>
                   </div>
-                  <strong className="cart-item__total">{currency.format(product.price * quantity)}</strong>
+                  <strong className="cart-item__total">
+                    {formatPrice(calculateFinalPrice(product.price, product.discountPercent) * quantity)}
+                  </strong>
                 </article>
               ))}
             </div>
@@ -72,17 +99,17 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
               </label>
               <div className="cart-summary__row">
                 <span>Товары ({cartProducts.reduce((sum, item) => sum + item.quantity, 0)})</span>
-                <span>{currency.format(subtotal)}</span>
+                <span>{formatPrice(subtotal)}</span>
               </div>
               <div className="cart-summary__row">
                 <span>Доставка</span>
-                <span>{deliveryPrice ? currency.format(deliveryPrice) : 'Бесплатно'}</span>
+                <span>{deliveryPrice ? formatPrice(deliveryPrice) : 'Бесплатно'}</span>
               </div>
               <div className="cart-summary__total">
                 <span>Итого</span>
-                <strong>{currency.format(subtotal + deliveryPrice)}</strong>
+                <strong>{formatPrice(subtotal + deliveryPrice)}</strong>
               </div>
-              <button className="button button--primary cart-summary__checkout" type="button" onClick={onCheckout}>Связаться для оформления</button>
+              <button className="button button--primary cart-summary__checkout" type="button" onClick={handleOrder}>Заказать</button>
               <p className="cart-summary__note">Оплата и точное время доставки согласуются при подтверждении заказа.</p>
             </aside>
           </div>
