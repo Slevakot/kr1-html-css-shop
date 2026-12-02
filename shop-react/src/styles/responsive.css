@@ -1,6 +1,5 @@
-/* Responsive layout rules for the 1440, 1024, 768, 430 and 360px targets. */
+/* 1440, 1024, 768, 430, 360px */
 
-/* Wide desktop: keep content centered and use the available width deliberately. */
 @media (min-width: 1440px) {
   :root {
     --container-width: 1240px;
