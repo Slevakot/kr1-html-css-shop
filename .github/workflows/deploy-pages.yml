@@ -30,8 +30,25 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Create Pages build config
+        run: |
+          cat > vite.config.pages.js <<'EOF'
+          import react from '@vitejs/plugin-react'
+          import { defineConfig } from 'vite'
+
+          export default defineConfig({
+            plugins: [react()],
+            build: {
+              target: 'es2020',
+              cssCodeSplit: true,
+              minify: 'esbuild',
+              sourcemap: false,
+            },
+          })
+          EOF
+
       - name: Build
-        run: npm run build -- --base="/${GITHUB_REPOSITORY#*/}/"
+        run: npm run build -- --config vite.config.pages.js --base="/${GITHUB_REPOSITORY#*/}/"
 
       - name: Add Pages fallback
         run: cp dist/index.html dist/404.html
