@@ -1,20 +1,21 @@
 import { useEffect, useState } from 'react'
 import { products } from '../data/products'
+import { getAppPath, withBase } from '../utils/basePaths'
 import './SiteLayout.css'
 
 const navigationItems = [
-  { id: 'home', label: 'Главная', href: '/' },
-  { id: 'catalog', label: 'Каталог', href: '/catalog' },
-  { id: 'about', label: 'О нас', href: '/about' },
-  { id: 'cart', label: 'Корзина', href: '/cart' },
-  { id: 'account', label: 'Кабинет', href: '/account' },
+  { id: 'home', label: 'Главная', href: withBase('/') },
+  { id: 'catalog', label: 'Каталог', href: withBase('/catalog') },
+  { id: 'about', label: 'О нас', href: withBase('/about') },
+  { id: 'cart', label: 'Корзина', href: withBase('/cart') },
+  { id: 'account', label: 'Кабинет', href: withBase('/account') },
 ]
 
 export function Header({ activePage, theme, onThemeToggle, cartCount, onContactOpen }) {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <a className="site-header__logo" href="/">
+        <a className="site-header__logo" href={withBase('/')}>
           <span className="site-header__logo-mark" aria-hidden="true">T</span>
           <span>TechTown</span>
         </a>
@@ -51,14 +52,14 @@ export function Header({ activePage, theme, onThemeToggle, cartCount, onContactO
           >
             <img
               className={`theme-toggle__icon${theme === 'dark' ? ' theme-toggle__icon--visible' : ''}`}
-              src="/images/light-mode-icon.png"
+              src={withBase('/images/light-mode-icon.png')}
               alt=""
               width="22"
               height="22"
             />
             <img
               className={`theme-toggle__icon${theme === 'light' ? ' theme-toggle__icon--visible' : ''}`}
-              src="/images/dark-mode-icon.png"
+              src={withBase('/images/dark-mode-icon.png')}
               alt=""
               width="22"
               height="22"
@@ -74,7 +75,7 @@ export function Footer({ id }) {
   return (
     <footer className="site-footer" id={id}>
       <div className="site-footer__inner">
-        <a className="site-footer__brand" href="/">TechTown</a>
+        <a className="site-footer__brand" href={withBase('/')}>TechTown</a>
         <p>Технологии для жизни — онлайн и рядом с вами в Москве.</p>
         <p>&copy; 2026 TechTown. Все права защищены.</p>
       </div>
@@ -83,12 +84,12 @@ export function Footer({ id }) {
 }
 
 export function Breadcrumbs() {
-  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  const path = getAppPath()
   const productId = path.startsWith('/product/')
     ? path.slice('/product/'.length)
     : null
   const product = products.find((item) => item.id === productId)
-  const items = [{ label: 'Главная', href: '/' }]
+  const items = [{ label: 'Главная', href: withBase('/') }]
 
   if (path === '/catalog') {
     items.push({ label: 'Каталог' })
@@ -99,7 +100,7 @@ export function Breadcrumbs() {
   } else if (path === '/account') {
     items.push({ label: 'Личный кабинет' })
   } else if (productId) {
-    items.push({ label: 'Каталог', href: '/catalog' })
+    items.push({ label: 'Каталог', href: withBase('/catalog') })
     items.push({ label: product?.detailTitle ?? product?.name ?? 'Товар' })
   }
 

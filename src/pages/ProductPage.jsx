@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Breadcrumbs } from '../components/SiteLayout'
 import { createProductSummary } from '../utils/productPricing'
+import { withBase } from '../utils/basePaths'
 import './ProductPage.css'
 
 function Review({ review }) {
@@ -35,8 +36,8 @@ export function ProductPage({ product, onAddToCart }) {
             <article className="product-page">
                 <div className="product-page__gallery">
                     <picture className="product-page__picture">
-                        <source media="(max-width: 430px)" srcSet={product.image} />
-                        <img className="product-page__image" src={product.image} alt={title} />
+                        <source media="(max-width: 430px)" srcSet={withBase(product.image)} />
+                        <img className="product-page__image" src={withBase(product.image)} alt={title} />
                     </picture>
                 </div>
                 <div className="product-page__details">
@@ -66,7 +67,7 @@ export function ProductPage({ product, onAddToCart }) {
                             {added ? 'Добавлено в корзину ✓' : 'Добавить в корзину'}
                         </button>
                     </div>
-                    {added && <a className="product-page__cart-link" href="/cart">Перейти в корзину →</a>}
+                    {added && <a className="product-page__cart-link" href={withBase('/cart')}>Перейти в корзину →</a>}
                 </div>
             </article>
 

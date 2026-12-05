@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { Footer, Header, ScrollTopButton } from './components/SiteLayout'
 import { products } from './data/products'
+import { getAppPath, withBase } from './utils/basePaths'
 
 const CatalogPage = lazy(() => import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })))
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })))
@@ -32,7 +33,7 @@ function writeStorage(key, value) {
 }
 
 function App() {
-  const path = window.location.pathname.replace(/\/$/, '') || '/'
+  const path = getAppPath()
   const productId = path.startsWith('/product/') ? path.slice('/product/'.length) : null
   const product = products.find((item) => item.id === productId)
   const [theme, setTheme] = useState(() => readStorage('techtown-theme', 'dark') === 'light' ? 'light' : 'dark')
@@ -103,7 +104,7 @@ function App() {
       <main>
         <section className="section">
           <h1>Товар не найден</h1>
-          <a className="button button--primary" href="/catalog">Перейти in каталог</a>
+          <a className="button button--primary" href={withBase('/catalog')}>Перейти in каталог</a>
         </section>
       </main>
     )

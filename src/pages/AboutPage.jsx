@@ -1,6 +1,7 @@
 import { Breadcrumbs } from '../components/SiteLayout'
 import { products } from '../data/products'
 import './AboutPage.css'
+import { withBase } from '../utils/basePaths'
 
 const stores = [
   {
@@ -45,8 +46,8 @@ export function AboutPage({ onContactOpen }) {
         </div>
         <div className="about-hero__visual">
           <div className="about-hero__orb" aria-hidden="true" />
-          <img className="about-hero__product about-hero__product--one" src={products[0].image} alt="Игровой компьютер" />
-          <img className="about-hero__product about-hero__product--two" src={products[2].image} alt="Видеокарта" />
+          <img className="about-hero__product about-hero__product--one" src={withBase(products[0].image)} alt="Игровой компьютер" />
+          <img className="about-hero__product about-hero__product--two" src={withBase(products[2].image)} alt="Видеокарта" />
           <span className="about-hero__tag">Подбор с заботой</span>
         </div>
       </section>

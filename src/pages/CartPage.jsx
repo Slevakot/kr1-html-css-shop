@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Breadcrumbs } from '../components/SiteLayout'
 import { products } from '../data/products'
 import { calculateFinalPrice, formatPrice } from '../utils/productPricing'
+import { withBase } from '../utils/basePaths'
 import './CartPage.css'
 
 export function CartPage({ cart, onQuantityChange, onCheckout }) {
@@ -49,18 +50,18 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
             <span className="cart-empty__icon" aria-hidden="true">＋</span>
             <h2>Пока здесь пусто</h2>
             <p>Добавьте понравившиеся товары — они появятся в корзине.</p>
-            <a className="button button--primary" href="/catalog">Перейти в каталог</a>
+            <a className="button button--primary" href={withBase('/catalog')}>Перейти в каталог</a>
           </div>
         ) : (
           <div className="cart-layout">
             <div className="cart-items">
               {cartProducts.map(({ product, quantity }) => (
                 <article className="cart-item" key={product.id}>
-                  <a className="cart-item__image" href={`/product/${product.id}`}>
-                    <img src={product.image} alt={`Открыть товар «${product.name}»`} />
+                  <a className="cart-item__image" href={withBase(`/product/${product.id}`)}>
+                    <img src={withBase(product.image)} alt={`Открыть товар «${product.name}»`} />
                   </a>
                   <div className="cart-item__info">
-                    <a className="cart-item__title" href={`/product/${product.id}`}>{product.name}</a>
+                    <a className="cart-item__title" href={withBase(`/product/${product.id}`)}>{product.name}</a>
                     <span className="cart-item__price">
                       {product.discountPercent > 0 && <del>{formatPrice(product.price)}</del>}
                       <strong>{formatPrice(calculateFinalPrice(product.price, product.discountPercent))}</strong>

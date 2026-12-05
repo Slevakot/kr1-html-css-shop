@@ -1,15 +1,16 @@
 import './ProductCard.css'
 import { createProductSummary } from '../utils/productPricing'
+import { withBase } from '../utils/basePaths'
 
 export function ProductCard({ product }) {
   const summary = createProductSummary(product)
 
   return (
-    <a className="product-card" href={`/product/${product.id}`}>
+    <a className="product-card" href={withBase(`/product/${product.id}`)}>
       <span className="product-card__image-wrap">
         <picture className="product-card__picture">
-          <source media="(max-width: 430px)" srcSet={product.image} />
-          <img className="product-card__img" src={product.image} alt="" loading="lazy" />
+          <source media="(max-width: 430px)" srcSet={withBase(product.image)} />
+          <img className="product-card__img" src={withBase(product.image)} alt="" loading="lazy" />
         </picture>
         <span className="product-card__arrow" aria-hidden="true">↗</span>
       </span>
