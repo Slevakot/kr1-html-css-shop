@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install build dependencies
+        run: npm install --no-save esbuild
+
       - name: Create Pages build config
         run: |
           cat > vite.config.pages.js <<'EOF'
