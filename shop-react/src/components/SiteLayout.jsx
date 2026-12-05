@@ -7,6 +7,7 @@ const navigationItems = [
   { id: 'catalog', label: 'Каталог', href: '/catalog' },
   { id: 'about', label: 'О нас', href: '/about' },
   { id: 'cart', label: 'Корзина', href: '/cart' },
+  { id: 'account', label: 'Кабинет', href: '/account' },
 ]
 
 export function Header({ activePage, theme, onThemeToggle, cartCount, onContactOpen }) {
@@ -95,6 +96,8 @@ export function Breadcrumbs() {
     items.push({ label: 'О нас' })
   } else if (path === '/cart') {
     items.push({ label: 'Корзина' })
+  } else if (path === '/account') {
+    items.push({ label: 'Личный кабинет' })
   } else if (productId) {
     items.push({ label: 'Каталог', href: '/catalog' })
     items.push({ label: product?.detailTitle ?? product?.name ?? 'Товар' })

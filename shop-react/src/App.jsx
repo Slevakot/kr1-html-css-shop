@@ -1,12 +1,14 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
-import { ContactDialog } from './components/ContactDialog'
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { Footer, Header, ScrollTopButton } from './components/SiteLayout'
 import { products } from './data/products'
-import { CatalogPage } from './pages/CatalogPage'
-import { AboutPage } from './pages/AboutPage'
-import { CartPage } from './pages/CartPage'
-import { HomePage } from './pages/HomePage'
-import { ProductPage } from './pages/ProductPage'
+
+const CatalogPage = lazy(() => import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })))
+const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })))
+const CartPage = lazy(() => import('./pages/CartPage').then((module) => ({ default: module.CartPage })))
+const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })))
+const ProductPage = lazy(() => import('./pages/ProductPage').then((module) => ({ default: module.ProductPage })))
+const AccountPage = lazy(() => import('./pages/AccountPage').then((module) => ({ default: module.AccountPage })))
+const ContactDialog = lazy(() => import('./components/ContactDialog').then((module) => ({ default: module.ContactDialog })))
 
 function readStorage(key, fallback) {
   try {
@@ -86,6 +88,11 @@ function App() {
     activePage = 'cart'
     title = 'Корзина — TechTown'
     footerId = undefined
+  } else if (path === '/account') {
+    page = <AccountPage />
+    activePage = 'account'
+    title = 'Личный кабинет — TechTown'
+    footerId = undefined
   } else if (product) {
     page = <ProductPage product={product} onAddToCart={addToCart} />
     activePage = null
@@ -96,7 +103,7 @@ function App() {
       <main>
         <section className="section">
           <h1>Товар не найден</h1>
-          <a className="button button--primary" href="/catalog">Перейти в каталог</a>
+          <a className="button button--primary" href="/catalog">Перейти in каталог</a>
         </section>
       </main>
     )
@@ -118,10 +125,18 @@ function App() {
         cartCount={cartCount}
         onContactOpen={() => setContactOpen(true)}
       />
-      {page}
+      {page && (
+        <Suspense fallback={<main className="section" aria-busy="true"><p>Загрузка…</p></main>}>
+          {page}
+        </Suspense>
+      )}
       <Footer id={footerId} />
       <ScrollTopButton />
-      <ContactDialog isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+      {contactOpen && (
+        <Suspense fallback={null}>
+          <ContactDialog isOpen={contactOpen} onClose={() => setContactOpen(false)} />
+        </Suspense>
+      )}
     </>
   )
 }
