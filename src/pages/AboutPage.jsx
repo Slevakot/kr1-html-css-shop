@@ -101,6 +101,8 @@ export function AboutPage({ onContactOpen }) {
         </div>
       </section>
 
+      <iframe className="about-map" src="https://yandex.ru/map-widget/v1/?um=constructor%3A78011b1b5e151d42f3d64ea21fa47a561945f7f2a86037f4a8e4ec8247804a00&amp;source=constructor" width="500" height="400" frameBorder="0" title="Карта магазинов TechTown в Москве"></iframe>
+
       <section className="about-contact section">
         <div className="about-contact__content">
           <p className="eyebrow">Есть вопрос?</p>
