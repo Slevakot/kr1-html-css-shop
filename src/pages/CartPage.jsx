@@ -7,6 +7,9 @@ import './CartPage.css'
 
 export function CartPage({ cart, onQuantityChange, onCheckout }) {
   const [delivery, setDelivery] = useState('courier')
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [orderPlaced, setOrderPlaced] = useState(false)
+  const [checkoutError, setCheckoutError] = useState('')
   const cartProducts = cart
     .map((item) => ({ ...item, product: products.find((product) => product.id === item.productId) }))
     .filter((item) => item.product)
@@ -15,7 +18,9 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
   ), 0)
   const deliveryPrice = cartProducts.length && delivery === 'courier' ? 490 : 0
 
-  const handleOrder = () => {
+  const handleOrder = async () => {
+    setIsSubmitting(true)
+    setCheckoutError('')
     const calculation = cartProducts.map(({ product, quantity }) => {
       const discount = product.price - calculateFinalPrice(product.price, product.discountPercent)
       const lineTotal = calculateFinalPrice(product.price, product.discountPercent) * quantity
@@ -36,7 +41,24 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
     console.log('Доставка:', deliveryPrice ? formatPrice(deliveryPrice) : 'Бесплатно')
     console.log('Итого:', formatPrice(subtotal + deliveryPrice))
     console.groupEnd()
-    //onCheckout()
+
+    try {
+      await onCheckout({
+        items: cartProducts.map(({ product, quantity }) => ({
+          productId: product.id,
+          name: product.detailTitle ?? product.name,
+          quantity,
+          unitPrice: calculateFinalPrice(product.price, product.discountPercent),
+        })),
+        delivery: delivery === 'courier' ? 'Курьер по Москве' : 'Самовывоз из магазина',
+        deliveryPrice,
+      })
+      setOrderPlaced(true)
+    } catch (error) {
+      setCheckoutError(error.message || 'Не удалось оформить заказ. Попробуйте ещё раз.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -47,10 +69,21 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
         <h1>Корзина</h1>
         {cartProducts.length === 0 ? (
           <div className="cart-empty">
-            <span className="cart-empty__icon" aria-hidden="true">＋</span>
-            <h2>Пока здесь пусто</h2>
-            <p>Добавьте понравившиеся товары — они появятся в корзине.</p>
-            <a className="button button--primary" href={withBase('/catalog')}>Перейти в каталог</a>
+            {orderPlaced ? (
+              <>
+                <span className="cart-empty__icon" aria-hidden="true">✓</span>
+                <h2>Заказ оформлен</h2>
+                <p>Он появится в личном кабинете со статусом «В пути».</p>
+                <a className="button button--primary" href={withBase('/account')}>Перейти в кабинет</a>
+              </>
+            ) : (
+              <>
+                <span className="cart-empty__icon" aria-hidden="true">＋</span>
+                <h2>Пока здесь пусто</h2>
+                <p>Добавьте понравившиеся товары — они появятся в корзине.</p>
+                <a className="button button--primary" href={withBase('/catalog')}>Перейти в каталог</a>
+              </>
+            )}
           </div>
         ) : (
           <div className="cart-layout">
@@ -110,7 +143,10 @@ export function CartPage({ cart, onQuantityChange, onCheckout }) {
                 <span>Итого</span>
                 <strong>{formatPrice(subtotal + deliveryPrice)}</strong>
               </div>
-              <button className="button button--primary cart-summary__checkout" type="button" onClick={handleOrder}>Заказать</button>
+              <button className="button button--primary cart-summary__checkout" type="button" onClick={handleOrder} disabled={isSubmitting}>
+                {isSubmitting ? 'Сохраняем заказ…' : 'Заказать'}
+              </button>
+              {checkoutError && <p className="cart-summary__error" role="alert">{checkoutError}</p>}
               <p className="cart-summary__note">Оплата и точное время доставки согласуются при подтверждении заказа.</p>
             </aside>
           </div>

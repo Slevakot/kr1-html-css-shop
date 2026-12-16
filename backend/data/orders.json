@@ -1,0 +1,18 @@
+[
+  {
+    "id": 10249,
+    "items": [
+      {
+        "productId": "system-unit",
+        "name": "Системный блок игровой",
+        "quantity": 1,
+        "unitPrice": 1500
+      }
+    ],
+    "delivery": "Курьер по Москве",
+    "deliveryPrice": 490,
+    "total": 1990,
+    "status": "В пути",
+    "createdAt": "2026-12-16T22:23:52.907626109Z"
+  }
+]

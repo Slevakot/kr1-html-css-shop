@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react'
 import { Footer, Header, ScrollTopButton } from './components/SiteLayout'
 import { products } from './data/products'
 import { getAppPath, withBase } from './utils/basePaths'
+import { apiRequest } from './utils/api'
 
 const CatalogPage = lazy(() => import('./pages/CatalogPage').then((module) => ({ default: module.CatalogPage })))
 const AboutPage = lazy(() => import('./pages/AboutPage').then((module) => ({ default: module.AboutPage })))
@@ -67,6 +68,17 @@ function App() {
       : items.map((item) => item.productId === id ? { ...item, quantity } : item))
   }
 
+  const placeOrder = async (order) => {
+    const { response, data } = await apiRequest('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(order),
+    })
+    if (!response.ok) throw new Error(data.error || 'Не удалось сохранить заказ.')
+    setCart([])
+    return data
+  }
+
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
 
   let page = <HomePage />
@@ -85,7 +97,7 @@ function App() {
     title = 'О нас — TechTown'
     footerId = undefined
   } else if (path === '/cart') {
-    page = <CartPage cart={cart} onQuantityChange={updateCartQuantity} /*onCheckout={() => setContactOpen(true)} */ />
+    page = <CartPage cart={cart} onQuantityChange={updateCartQuantity} onCheckout={placeOrder} />
     activePage = 'cart'
     title = 'Корзина — TechTown'
     footerId = undefined
