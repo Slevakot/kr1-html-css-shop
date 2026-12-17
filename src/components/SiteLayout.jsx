@@ -11,6 +11,13 @@ const navigationItems = [
   { id: 'account', label: 'Кабинет', href: withBase('/account') },
 ]
 
+const footerNavigationItems = [
+  { id: 'home', label: 'Главная', href: withBase('/') },
+  { id: 'catalog', label: 'Каталог', href: withBase('/catalog') },
+  { id: 'about', label: 'О нас', href: withBase('/about') },
+  { id: 'contacts', label: 'Контакты', href: withBase('/contacts') },
+]
+
 export function Header({ activePage, theme, onThemeToggle, cartCount, onContactOpen }) {
   return (
     <header className="site-header">
@@ -84,7 +91,7 @@ export function Footer({ id }) {
           <p>&copy; 2026 TechTown. Все права защищены.</p>
         </div>
         <nav className="site-footer__nav" aria-label="Навигация в подвале">
-          {navigationItems.map((item) => (
+          {footerNavigationItems.map((item) => (
             <a className="site-footer__link" href={item.href} key={item.id}>
               {item.label}
             </a>
@@ -122,6 +129,8 @@ export function Breadcrumbs() {
     items.push({ label: 'Корзина' })
   } else if (path === '/account') {
     items.push({ label: 'Личный кабинет' })
+  } else if (path === '/contacts') {
+    items.push({ label: 'Контакты' })
   } else if (productId) {
     items.push({ label: 'Каталог', href: withBase('/catalog') })
     items.push({ label: product?.detailTitle ?? product?.name ?? 'Товар' })

@@ -10,6 +10,7 @@ const CartPage = lazy(() => import('./pages/CartPage').then((module) => ({ defau
 const HomePage = lazy(() => import('./pages/HomePage').then((module) => ({ default: module.HomePage })))
 const ProductPage = lazy(() => import('./pages/ProductPage').then((module) => ({ default: module.ProductPage })))
 const AccountPage = lazy(() => import('./pages/AccountPage').then((module) => ({ default: module.AccountPage })))
+const ContactsPage = lazy(() => import('./pages/ContactsPage').then((module) => ({ default: module.ContactsPage })))
 const ContactDialog = lazy(() => import('./components/ContactDialog').then((module) => ({ default: module.ContactDialog })))
 
 function readStorage(key, fallback) {
@@ -105,6 +106,11 @@ function App() {
     page = <AccountPage />
     activePage = 'account'
     title = 'Личный кабинет — TechTown'
+    footerId = undefined
+  } else if (path === '/contacts') {
+    page = <ContactsPage onContactOpen={() => setContactOpen(true)} />
+    activePage = null
+    title = 'Контакты — TechTown'
     footerId = undefined
   } else if (product) {
     page = <ProductPage product={product} onAddToCart={addToCart} />
